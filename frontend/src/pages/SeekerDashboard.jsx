@@ -8,6 +8,7 @@ import ReviewModal from '../components/ReviewModal';
 import {
   formatDate,
   formatINR,
+  getServiceImage,
   PAYMENT_BADGE_CLASSES,
   STATUS_BADGE_CLASSES
 } from '../utils/format';
@@ -116,45 +117,50 @@ export default function SeekerDashboard() {
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {workers.map((w) => (
-              <div key={w._id} className="card-surface flex flex-col justify-between gap-3 p-4">
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="font-semibold text-slate-900">{w.name}</h3>
-                      <p className="text-xs font-medium text-blue-600">{w.service}</p>
-                    </div>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                        w.availability === 'Available'
-                          ? 'bg-emerald-100 text-emerald-700'
-                          : 'bg-amber-100 text-amber-700'
-                      }`}
-                    >
-                      {w.availability}
-                    </span>
-                  </div>
-                  <div className="mt-2.5 space-y-1 text-xs text-slate-600">
-                    <div className="flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-slate-400" />
-                      {w.city} · {w.experience}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                      <strong className="text-slate-800">{Number(w.rating || 5).toFixed(1)}</strong>
-                      <span>({w.reviewsCount || 0} reviews)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                  <div className="text-xs text-slate-500">
-                    <strong className="text-sm text-slate-900">{formatINR(w.hourlyRate)}</strong>/hr
-                  </div>
-                  <button
-                    onClick={() => setSelectedWorker(w)}
-                    className="btn-base bg-blue-600 px-3 py-1.5 text-xs text-white hover:bg-blue-700"
+              <div key={w._id} className="card-surface flex flex-col justify-between overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-slate-100">
+                  <img
+                    src={getServiceImage(w.service)}
+                    alt={`${w.name} — ${w.service}`}
+                    className="h-full w-full object-cover"
+                  />
+                  <span
+                    className={`absolute right-2.5 top-2.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-sm ${
+                      w.availability === 'Available'
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-amber-500 text-white'
+                    }`}
                   >
-                    Book Now
-                  </button>
+                    {w.availability}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+                  <div>
+                    <h3 className="font-semibold text-slate-900">{w.name}</h3>
+                    <p className="text-xs font-medium text-blue-600">{w.service}</p>
+                    <div className="mt-2 space-y-1 text-xs text-slate-600">
+                      <div className="flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5 text-slate-400" />
+                        {w.city} · {w.experience}
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                        <strong className="text-slate-800">{Number(w.rating || 5).toFixed(1)}</strong>
+                        <span>({w.reviewsCount || 0} reviews)</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+                    <div className="text-xs text-slate-500">
+                      <strong className="text-sm text-slate-900">{formatINR(w.hourlyRate)}</strong>/hr
+                    </div>
+                    <button
+                      onClick={() => setSelectedWorker(w)}
+                      className="btn-base bg-blue-600 px-3 py-1.5 text-xs text-white hover:bg-blue-700"
+                    >
+                      Book Now
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

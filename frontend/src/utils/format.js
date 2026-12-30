@@ -18,6 +18,18 @@ export function buildGoogleMapsUrl(address, city) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
+export const SERVICE_IMAGES = {
+  electrician: '/images/service-electrician.jpg',
+  plumber: '/images/service-plumber.jpg',
+  'ac technician': '/images/service-ac.jpg',
+  carpenter: '/images/service-carpenter.jpg'
+};
+
+export function getServiceImage(service) {
+  const key = String(service || '').trim().toLowerCase();
+  return SERVICE_IMAGES[key] || '/images/hero-banner.jpg';
+}
+
 export const STATUS_BADGE_CLASSES = {
   Pending: 'bg-amber-100 text-amber-800 border-amber-200',
   Accepted: 'bg-blue-100 text-blue-800 border-blue-200',
